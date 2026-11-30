@@ -1,6 +1,6 @@
 {
-  "generated": "2026-11-23",
-  "total": 427,
+  "generated": "2026-11-30",
+  "total": 471,
   "repos": [
     {
       "repo": "ai-test-case-generator",
@@ -43,6 +43,10 @@
       "commits": 2
     },
     {
+      "repo": "nefarith",
+      "commits": 36
+    },
+    {
       "repo": "people-search",
       "commits": 3
     },
@@ -52,7 +56,7 @@
     },
     {
       "repo": "PokeTag",
-      "commits": 22
+      "commits": 31
     },
     {
       "repo": "portfolio",
@@ -95,10 +99,6 @@
       "commits": 12
     },
     {
-      "repo": "WooCommerce_MCP",
-      "commits": 1
-    },
-    {
       "repo": "yt-transcript-summarizer",
       "commits": 2
     }
@@ -111,23 +111,23 @@
     1,
     0,
     5,
-    14,
-    32,
-    18,
-    46,
-    28,
-    21,
-    11,
-    22,
-    19,
-    17,
-    18,
     16,
-    26,
-    67,
-    12,
-    38,
-    12
+    39,
+    20,
+    48,
+    30,
+    24,
+    11,
+    25,
+    21,
+    20,
+    20,
+    20,
+    30,
+    68,
+    14,
+    42,
+    13
   ],
   "peaks": [
     10,
