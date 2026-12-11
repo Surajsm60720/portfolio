@@ -10,7 +10,7 @@ export default function Escaped() {
           titleId="escaped-title"
           eyebrow="Escaped"
           title="Where it was for other people"
-          lede="Three internships. The constraint changes; the work does not get easier."
+          lede="A founding role, and three internships before it. The constraint changes; the work does not get easier."
         />
 
         <ol className="roles">

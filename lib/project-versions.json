@@ -1,13 +1,13 @@
 {
-  "generated": "2026-12-07",
+  "generated": "2026-12-11",
   "versions": {
     "tether": "v3.4",
     "saizen": "v1.4.7",
-    "lifeos": "v1.0.5"
+    "lifeos": "v1.0.6"
   },
   "sources": {
     "tether": "release v3.3 · readme v3.4",
     "saizen": "release v1.4.0 · readme v1.4.7",
-    "lifeos": "readme v1.0.5"
+    "lifeos": "readme v1.0.6"
   }
 }

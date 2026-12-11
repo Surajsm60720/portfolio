@@ -29,7 +29,7 @@ export const identity = {
   thesis: "I ship what I start.",
   thesisNote:
     "Every one of these began as a problem \u2014 mine, a customer's, or a team's. The good ones stopped being only mine.",
-  role: "Forward Deployed Engineer at Plivo",
+  role: "Founding Engineer at Questili",
   location: "Bengaluru, IN",
   timezone: "Asia/Kolkata",
   email: "surajsm218@gmail.com",
@@ -71,7 +71,7 @@ export const projects: Project[] = [
     name: "Tether",
     itch: "The file was stuck on the Mac in the other room, and every way to get it wanted a cloud account.",
     what: "A Mac host and iPhone client that browse shared folders, send files, run a scoped terminal and drive allowlisted coding agents — locally, with no account.",
-    body: "Pair once with a QR code; the phone keeps a Keychain device key and opens the Mac again without typing a password. Only the folders you share are visible, every session is ChaChaPoly over Network.framework with no third-party crypto, and allowlisted agents (Claude Code, Cursor Agent, Codex and related CLIs) run as a live PTY on the Mac with Live Activity status on the Island. Away from home Wi-Fi, a saved address or a small self-hosted relay keeps the same encrypted channel.",
+    body: "Pair once with a QR code; the phone keeps a Keychain device key and opens the Mac again without typing a password. Only the folders you share are visible, every session is ChaChaPoly over Network.framework with no third-party crypto, and allowlisted agents (Claude Code, Cursor Agent, Codex, OpenCode and related CLIs) run as a live PTY on the Mac with Live Activity status on the Island. Away from home Wi-Fi, a saved address or a small self-hosted relay keeps the same encrypted channel.",
     facts: [V.tether, "No cloud", "ChaChaPoly", "Live Activity"],
     stack: ["Swift", "SwiftUI", "Network.framework", "CryptoKit", "WidgetKit"],
     repo: "https://github.com/Surajsm60720/Tether",
@@ -85,6 +85,27 @@ export const projects: Project[] = [
       {
         label: "Design",
         href: "https://github.com/Surajsm60720/Tether/blob/master/docs/DESIGN.md",
+      },
+    ],
+  },
+  {
+    slug: "nefarith",
+    name: "Nefarith",
+    itch: "The reply was text on a screen, and by the next day it had forgotten me.",
+    what: "Five companions on a Mac who talk out loud, remember you, and run the house from the menu bar.",
+    body: "Press \u2325Space in any app, or the menu bar, and one of them answers out loud in a voice that runs on the Mac. What you tell them to remember is kept for all five, and anything they want to save on their own waits for your OK. They open and tile apps, speak their own reminders, and stand on stage as Live2D characters; chat goes to Claude, the record stays in one SQLite file, and an iPhone remote in the repository talks to the same hub.",
+    facts: ["5 companions", "On-device voices", "\u2325Space", "SQLite"],
+    stack: ["Swift", "SwiftUI", "TypeScript", "Fastify", "Python", "MLX"],
+    repo: "https://github.com/Surajsm60720/nefarith",
+    note: "Voices and speech recognition stay on the Mac. The Live2D models are licensed separately and are not in the repo.",
+    docs: [
+      {
+        label: "Architecture",
+        href: "https://github.com/Surajsm60720/nefarith/blob/main/docs/V1-ARCHITECTURE.md",
+      },
+      {
+        label: "Build notes",
+        href: "https://github.com/Surajsm60720/nefarith/blob/main/docs/BUILD-REFERENCE.md",
       },
     ],
   },
@@ -126,9 +147,9 @@ export const projects: Project[] = [
     name: "LifeOS",
     itch: "I kept missing things I had already told myself I would remember.",
     what: "A calendar-centric iOS app for tracking day-to-day life, game events and entertainment progress — locally, with no accounts.",
-    body: "One entry model covers IRL plans, gacha-game cadence and reading logs, with recurrence and occurrence-level completion. A Dynamic Island Live Activity surfaces today at a glance, an Ongoing Events tab holds multi-day windows and the current weekly or monthly cycle, and everything stays on device behind an optional Face ID lock with JSON backup and restore.",
-    facts: [V.lifeos, "Local-first", "Live Activity", "No accounts"],
-    stack: ["Swift", "SwiftUI", "WidgetKit", "MapKit"],
+    body: "One entry model covers IRL plans, gacha-game cadence and reading logs, with recurrence, pity counters and occurrence-level completion. An Ongoing Events tab holds multi-day windows, and a Game Timeline import fills a version's events from one JSON file. Everything stays on device behind an optional Face ID lock, with weekly backups to a folder you pick; v1.0.6 writes a snapshot Nefarith can read, and checks any change the companion asks for before applying it.",
+    facts: [V.lifeos, "Local-first", "Game Timeline", "No accounts"],
+    stack: ["Swift", "SwiftUI", "SwiftData", "MapKit"],
     repo: "https://github.com/Surajsm60720/LifeOS",
     live: "https://lifeossite.vercel.app/",
   },
@@ -181,13 +202,21 @@ export interface Role {
 
 export const roles: Role[] = [
   {
+    company: "Questili",
+    title: "Founding Engineer",
+    period: "Nov 2026 — Present",
+    current: true,
+    body: "On Avalon Flow (Kin), built the path where a person, not the model, authorizes a GitHub action: signed grants, hardware-backed keys, an append-only audit log, and an executor that runs each granted action once. Shipped a staff-training marker that matches its Python reference on 70,696 answers, and Raven, a read-only WhatsApp workspace that saves chats and media without sending or editing messages.",
+    facts: ["Person authorizes the action", "70,696 answers", "Read-only WhatsApp"],
+    stack: ["TypeScript", "Python", "Fastify", "PostgreSQL"],
+  },
+  {
     company: "Plivo",
     title: "Forward Deployed Engineer Intern",
-    period: "Feb 2026 — Present",
-    current: true,
-    body: "Built and shipped an internal automation in Python and n8n that the support team now uses daily: on ticket creation it queries Redshift for the customer's recent call and message history and posts an LLM-generated summary, removing the manual log lookup that used to precede every triage. Debugs production voice and messaging failures across Plivo Voice, SMS, WhatsApp, Verify, Zentrunk SIP trunking and PHLO, running root cause analysis through application logs, OpenSearch, Wireshark packet captures and Postman replay. Instrumented customer traffic monitoring in Grafana to catch capacity and rate-limit problems before they became outages.",
+    period: "Feb 2026 — Sep 2026",
+    body: "Shipped an n8n and Python automation that, on ticket creation, loads the customer's recent calls and messages from Redshift and posts an LLM summary on the thread, removing the manual log lookup at the start of triage. Debugged production voice and messaging failures across Plivo Voice, SMS, WhatsApp, Verify, Zentrunk SIP trunking and PHLO, using application logs, OpenSearch, Wireshark packet captures and Postman replay. Instrumented customer traffic in Grafana so capacity and rate-limit problems showed up before they became outages.",
     facts: [
-      "Shipped internal tooling, used daily",
+      "Triage automation shipped",
       "200+ tickets/month",
       "APAC · EMEA · US",
     ],
@@ -238,6 +267,37 @@ export interface ShipEntry {
  * that happened off GitHub.
  */
 export const shipLogCurated: ShipEntry[] = [
+  {
+    date: "2026-12-08",
+    label: "LifeOS v1.0.6",
+    detail:
+      "Nefarith can read a local snapshot and ask to change an event. Weekly backups and Game Timeline import landed in 1.0.4 and 1.0.5. The Live Activity is gone.",
+    href: "https://github.com/Surajsm60720/LifeOS",
+  },
+  {
+    date: "2026-11-24",
+    label: "AI test case paper",
+    detail: "Published in IJLTEMAS.",
+    href: "https://doi.org/10.51583/IJLTEMAS.2026.151100034",
+  },
+  {
+    date: "2026-11-11",
+    label: "Nefarith",
+    detail: "Five companions on the Mac who talk out loud and remember you.",
+    href: "https://github.com/Surajsm60720/nefarith",
+  },
+  {
+    date: "2026-11",
+    label: "Started at Questili",
+    detail: "Founding Engineer.",
+  },
+  {
+    date: "2026-10-27",
+    label: "Tether v3.4",
+    detail:
+      "Local-dev preview, OpenCode, and tap-to-download. Current build; the latest GitHub release is v3.3.",
+    href: "https://github.com/Surajsm60720/Tether",
+  },
   {
     date: "2026-10",
     label: "Tether site",
@@ -320,6 +380,15 @@ export interface ProofItem {
 export const proof: ProofItem[] = [
   {
     kind: "Publication",
+    title: "AI Based Test Case Generation",
+    meta: "International Journal of Latest Technology in Engineering, Management and Applied Science · November 2026",
+    detail:
+      "Generates black-box test cases from requirement documents. The system in the paper is a React and Next.js frontend, FastAPI workers, and Kafka.",
+    href: "https://doi.org/10.51583/IJLTEMAS.2026.151100034",
+    hrefLabel: "DOI",
+  },
+  {
+    kind: "Publication",
     title:
       "NammaLakes: IoT-Based Real-Time Distributed Lakes Monitoring System",
     meta: "International Journal of Latest Technology in Engineering, Management and Applied Science · 2025",
@@ -377,9 +446,9 @@ export const ledger: LedgerGroup[] = [
   {
     label: "Languages",
     rows: [
-      { name: "TypeScript", usedIn: "Saizen · NanoPrune · this site" },
-      { name: "Python", usedIn: "NammaLakes · NanoPrune · Linux Starter Pack" },
-      { name: "Swift", usedIn: "Tether · Saizen · LifeOS" },
+      { name: "TypeScript", usedIn: "Nefarith · Saizen · NanoPrune · this site" },
+      { name: "Python", usedIn: "Nefarith · NammaLakes · NanoPrune · Linux Starter Pack" },
+      { name: "Swift", usedIn: "Nefarith · Tether · Saizen · LifeOS" },
       { name: "SQL", usedIn: "NammaLakes · HRMatcher" },
       { name: "Bash", usedIn: "i-made-an-oopsie" },
     ],
@@ -388,8 +457,9 @@ export const ledger: LedgerGroup[] = [
     label: "Frontend",
     rows: [
       { name: "Next.js", usedIn: "Saizen · LifeOS site · Jabsz migration" },
-      { name: "React", usedIn: "NammaLakes · TravelEase · HRMatcher" },
-      { name: "SwiftUI", usedIn: "Tether · LifeOS" },
+      { name: "React", usedIn: "Nefarith · NammaLakes · TravelEase · HRMatcher" },
+      { name: "SwiftUI", usedIn: "Nefarith · Tether · LifeOS" },
+      { name: "Live2D", usedIn: "Nefarith — companions on stage" },
       { name: "Tailwind CSS", usedIn: "Linux Starter Pack · TravelEase" },
       { name: "Recharts", usedIn: "NammaLakes · NanoPrune" },
     ],
@@ -398,7 +468,8 @@ export const ledger: LedgerGroup[] = [
     label: "Backend",
     rows: [
       { name: "FastAPI", usedIn: "NammaLakes · NanoPrune" },
-      { name: "Node.js", usedIn: "TravelEase" },
+      { name: "Fastify", usedIn: "Nefarith · Raven" },
+      { name: "Node.js", usedIn: "Nefarith · TravelEase" },
       { name: "RabbitMQ", usedIn: "NammaLakes" },
       { name: "SIP / Voice APIs", usedIn: "Plivo" },
       { name: "Network.framework", usedIn: "Tether — Bonjour, TCP, relay" },
@@ -407,7 +478,8 @@ export const ledger: LedgerGroup[] = [
   {
     label: "Data & cloud",
     rows: [
-      { name: "PostgreSQL", usedIn: "NammaLakes" },
+      { name: "PostgreSQL", usedIn: "NammaLakes · Raven" },
+      { name: "SQLite", usedIn: "Nefarith · HRMatcher" },
       { name: "Supabase", usedIn: "TravelEase" },
       { name: "Amazon Redshift", usedIn: "Plivo triage automation" },
       { name: "OpenSearch", usedIn: "Plivo — log and trace search" },
@@ -420,7 +492,8 @@ export const ledger: LedgerGroup[] = [
       { name: "Docker", usedIn: "NammaLakes" },
       { name: "GitHub Actions", usedIn: "Saizen · LifeOS" },
       { name: "CryptoKit", usedIn: "Tether — ChaChaPoly / HKDF" },
-      { name: "WidgetKit", usedIn: "Tether · LifeOS" },
+      { name: "WidgetKit", usedIn: "Tether" },
+      { name: "MLX", usedIn: "Nefarith — on-device voices" },
       { name: "n8n", usedIn: "Plivo automation" },
       { name: "Grafana", usedIn: "Plivo — traffic and concurrency" },
       { name: "Wireshark", usedIn: "Plivo — PCAP root cause" },
